@@ -1,19 +1,3 @@
-"""
-fast_mpc.py -- the real-time version of PINN-MPC v2 (same algorithm, less work per decision).
-
-What changes vs closed_loop_est.mpc_gn (the reference):
-  1. float32 everywhere, inference mode, and the PINN's velocity output (unused by the MPC) dropped
-  2. tip kinematics: all small rotations of the backbone in ONE batched exponential, then a parallel
-     prefix product (5 batched matmuls instead of 24 sequential substeps); optional nsub
-  3. the tip is computed only at the steps the cost uses (checkpoints + the last two for the motion
-     penalty): 6 of 10 steps
-  4. options for fewer Gauss-Newton iterations and line-search candidates
-The cost, trust region, constraints and gains are unchanged.
-
-    from fast_mpc import FastPINNMPC
-    fm = FastPINNMPC(net, rod, R0, mid, half, lo, span, KM, LIM, u_to_rest_xi)
-    u_new = fm.solve(x0, u_prev, Dseq, aim, ugoal)
-"""
 import numpy as np, torch
 
 
